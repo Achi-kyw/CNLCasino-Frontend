@@ -1,8 +1,3 @@
-### 🃏 Texas Hold'em Front-End Prototype
-
-This can prototype now have a mock game logic using mockSocket.js(though the game logic isn't correct now).
----
-
 ### ⚙️ Requirements
 
 If you’ve never used Node.js before:
@@ -46,3 +41,5 @@ Once you have Node.js installed:
 * All mock game logic is handled in `/src/mockSocket.js`
 * UI layout is defined in `/src/pages/GameTable.jsx`
 * Styling is done in `/src/pages/PokerTable.css`
+
+This prototype now consists of mock game logics using mockSocket.js(though the game logic isn't correct now).
