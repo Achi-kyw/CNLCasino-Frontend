@@ -7,6 +7,7 @@ import Home from "./home";
 import CreateRoom from "./create-room";
 import JoinRoom from "./join-room";
 import { UserProvider } from "@/context/user-context";
+import PokerCardTest from './pokercard_test';
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -16,6 +17,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/" element={<Home />} />
           <Route path="/create" element={<CreateRoom />} />
           <Route path="/join" element={<JoinRoom />} />
+          <Route path="/pokercard_test" element={<PokerCardTest />} />
         </Routes>
         <Toaster />
       </BrowserRouter>
