@@ -5,6 +5,7 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from "@/components/ui/popover";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, User, Settings, ChevronDown } from "lucide-react";
 
 interface UserAvatarProps {
@@ -24,17 +25,10 @@ export default function UserAvatar({
     <Popover>
       <PopoverTrigger asChild>
         <button className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 rounded-full pr-3 pl-1 py-1 transition-colors">
-          <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center overflow-hidden">
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={username}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <User className="w-5 h-5 text-white" />
-            )}
-          </div>
+          <Avatar>
+            <AvatarImage src={avatarUrl} />
+            <AvatarFallback className="bg-gray-600"><User /></AvatarFallback>
+          </Avatar>
           <span className="text-sm font-medium hidden sm:block">
             {username}
           </span>
@@ -48,9 +42,7 @@ export default function UserAvatar({
       >
         <div className="px-4 py-3 border-b border-gray-700">
           <p className="text-sm font-medium text-white">{username}</p>
-          <p className="text-xs text-gray-400 mt-1">
-            Email: {email}
-          </p>
+          <p className="text-xs text-gray-400 mt-1">Email: {email}</p>
         </div>
 
         <div className="px-2 py-2">

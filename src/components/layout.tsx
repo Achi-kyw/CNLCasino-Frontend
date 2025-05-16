@@ -19,7 +19,7 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col">
-      <header className="container mx-auto py-6 px-4">
+      <header className="container mx-auto py-6 px-6">
         <div className="flex justify-between items-center">
           {showBackButton ? (
             <Link
@@ -31,7 +31,7 @@ export default function Layout({
             </Link>
           ) : (
             <div className="flex items-center gap-2">
-              <GamepadIcon className="h-8 w-8 text-purple-500" />
+              <GamepadIcon className="h-8 w-8 text-green-400" />
               <h1 className="text-2xl font-bold">線上遊戲中心</h1>
             </div>
           )}

@@ -12,9 +12,14 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }
   })
 
-  const login = (username: string, avatarUrl?: string) => {
+  // useEffect(() => {
+    // fetch user
+    // login() if fetch success
+  // }, []);
+
+  const login = (username: string, email: string, avatarUrl?: string) => {
     setUser({
-      email: "test@gmail.com",
+      email,
       username,
       avatarUrl,
     })
