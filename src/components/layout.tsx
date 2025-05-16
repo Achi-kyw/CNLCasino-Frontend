@@ -1,6 +1,10 @@
+"use client"
+
 import { ArrowLeft, GamepadIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import type { ReactNode } from "react"
+import UserAvatar from "./user-avatar"
+import { useUser } from "@/context/use-user"
 
 interface LayoutProps {
   children: ReactNode
@@ -8,20 +12,27 @@ interface LayoutProps {
 }
 
 export default function Layout({ children, showBackButton = false }: LayoutProps) {
+  const { user, logout } = useUser()
+
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col">
-      <header className="container mx-auto py-6">
-        {showBackButton ? (
-          <Link to="/" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
-            <ArrowLeft className="h-5 w-5" />
-            <span>返回首頁</span>
-          </Link>
-        ) : (
-          <div className="flex items-center gap-2">
-            <GamepadIcon className="h-8 w-8 text-purple-500" />
-            <h1 className="text-2xl font-bold">線上遊戲中心</h1>
-          </div>
-        )}
+      <header className="container mx-auto py-6 px-4">
+        <div className="flex justify-between items-center">
+          {showBackButton ? (
+            <Link to="/" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+              <ArrowLeft className="h-5 w-5" />
+              <span>返回首頁</span>
+            </Link>
+          ) : (
+            <div className="flex items-center gap-2">
+              <GamepadIcon className="h-8 w-8 text-purple-500" />
+              <h1 className="text-2xl font-bold">線上遊戲中心</h1>
+            </div>
+          )}
+
+          {/* 添加用戶頭像 */}
+          {user && <UserAvatar username={user.username} avatarUrl={user.avatarUrl} onLogout={logout} />}
+        </div>
       </header>
 
       <main className="container mx-auto flex-1 flex flex-col items-center justify-center p-4">{children}</main>
