@@ -19,7 +19,10 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/create" element={<CreateRoom />} />
           <Route path="/join" element={<JoinRoom />} />
           <Route path="/pokercard_test" element={<PokerCardTest />} />
-          <Route path="/gameTable" element={<EllipseTable playerCount={10} />} />
+          <Route
+            path="/gameTable"
+            element={<EllipseTable playerCount={5} />}
+          />
         </Routes>
         <Toaster />
       </BrowserRouter>
