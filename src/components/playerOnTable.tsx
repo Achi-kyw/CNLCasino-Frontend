@@ -21,10 +21,10 @@ export function PlayerOnTable({ player, x, y }: PlayerOnTableProps) {
 
   return (
     <foreignObject
-      x={x - 60}
-      y={y - 110}
-      width={120}
-      height={160}
+      x={x - 90}
+      y={y - 40}
+      width={180}
+      height={80}
       style={{ overflow: "visible" }}
     >
       <div className="flex flex-col items-center space-y-1">
@@ -36,7 +36,7 @@ export function PlayerOnTable({ player, x, y }: PlayerOnTableProps) {
         </div>
 
         {/* Info bar */}
-        <div className="bg-white rounded-full shadow px-4 py-2 flex items-center space-x-3 text-sm font-semibold min-w-[140px] justify-center">
+        <div className="bg-white rounded-full shadow px-4 py-2 flex items-center space-x-3 text-sm font-semibold min-w-[180px] max-h-[80px] justify-center">
           <Avatar className="w-8 h-8">
             <AvatarImage src={player.avatarUrl || ""} />
             <AvatarFallback>{player.name[0]}</AvatarFallback>
