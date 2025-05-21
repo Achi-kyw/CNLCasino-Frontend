@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 
 export interface User {
-  username: string;
+  name: string;
   email: string;
   avatarUrl?: string;
 }
