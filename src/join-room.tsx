@@ -1,7 +1,5 @@
 "use client";
 
-import type React from "react";
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,44 +11,69 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import Layout from "@/components/layout";
 import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
+import { joinRoom } from "@/lib/api";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+
+// 定義表單 schema
+const formSchema = z.object({
+  roomCode: z
+    .string()
+    .length(6, { message: "房間代碼必須是 6 位" })
+    .regex(/^[A-Z0-9]+$/, { message: "房間代碼僅限字母和數字" }),
+});
 
 export default function JoinRoom() {
-  const [roomCode, setRoomCode] = useState("");
+  const navigate = useNavigate();
   const [isJoining, setIsJoining] = useState(false);
 
-  const handleJoinRoom = (e: React.FormEvent) => {
-    e.preventDefault();
+  // 初始化表單
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      roomCode: "",
+    },
+  });
 
-    if (!roomCode.trim()) {
-      toast.error("請輸入房間代碼", {
-        description: "您需要輸入有效的房間代碼才能加入",
-      });
-      return;
-    }
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    console.log(values.roomCode);
 
     setIsJoining(true);
-
-    // 模擬加入房間的延遲
-    setTimeout(() => {
-      // 這裡只是模擬，實際應用中需要驗證房間代碼是否存在
-      if (roomCode.length !== 6) {
-        toast.error("無效的房間代碼",{
-          description: "請確認您輸入的房間代碼是否正確",
-        });
-        setIsJoining(false);
-        return;
-      }
-
-      toast.success("成功加入房間",{
-        description: `您已成功加入房間 ${roomCode}`,
+    try {
+      const response = await joinRoom({
+        roomId: values.roomCode,
       });
 
-      // 在實際應用中，這裡應該導航到遊戲房間
+      if (!response.success) {
+        throw new Error(response.message || "加入房間失敗");
+      }
+
+      toast.success("成功加入房間");
+      navigate(`/rooms/${values.roomCode}`);
+    } catch (error) {
+      console.log(error);
+      toast.error("加入房間失敗, 請確認房間代碼是否正確");
+    } finally {
       setIsJoining(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -62,34 +85,53 @@ export default function JoinRoom() {
               加入私人房間
             </CardTitle>
             <CardDescription className="text-gray-400">
-              輸入房間代碼加入朋友的遊戲
+              輸入房間代碼加入朋友的德州撲克遊戲
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleJoinRoom} className="space-y-4">
-              <div className="space-y-2">
-                <label htmlFor="roomCode" className="text-sm text-gray-400">
-                  房間代碼
-                </label>
-                <Input
-                  id="roomCode"
-                  placeholder="輸入6位房間代碼"
-                  className="bg-gray-700 border-gray-600 text-white placeholder:text-gray-500"
-                  value={roomCode}
-                  onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-                  maxLength={6}
-                />
-              </div>
-
-              <Button
-                type="submit"
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white h-12"
-                disabled={isJoining}
+            <Form {...form}>
+              <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-4"
               >
-                {isJoining ? "加入中@." : "加入房間"}
-                {!isJoining && <ArrowRight className="ml-2 h-4 w-4" />}
-              </Button>
-            </form>
+                <FormField
+                  control={form.control}
+                  name="roomCode"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-gray-200 flex justify-center">房間代碼</FormLabel>
+                      <FormControl>
+                        <InputOTP
+                          maxLength={6}
+                          pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
+                          value={field.value}
+                          onChange={field.onChange}
+                        >
+                          <InputOTPGroup>
+                            {[...Array(6)].map((_, i) => (
+                              <InputOTPSlot
+                                key={i}
+                                index={i}
+                                className="w-14 h-14 text-xl font-semibold text-white"
+                              />
+                            ))}
+                          </InputOTPGroup>
+                        </InputOTP>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button
+                  type="submit"
+                  className="w-full bg-purple-600 hover:bg-purple-700 text-white h-12"
+                  disabled={isJoining}
+                >
+                  {isJoining ? "加入中..." : "加入房間"}
+                  {!isJoining && <ArrowRight className="ml-2 h-4 w-4" />}
+                </Button>
+              </form>
+            </Form>
           </CardContent>
           <CardFooter className="text-center text-sm text-gray-500">
             您需要有效的房間代碼才能加入私人房間
