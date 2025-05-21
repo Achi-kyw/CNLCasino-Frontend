@@ -1,25 +1,35 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { type User, UserContext } from "./use-user";
 import { fetchUserInfo } from "@/lib/api";
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(() => {
-    // 在實際應用中，這裡可以從 localStorage 或其他存儲中獲取用戶信息
-    return {
-      email: "test@gmail.com",
-      username: "CNL 2025 Team7",
-    };
-  });
+  const [user, setUser] = useState<User | null>(null);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
-    fetchUserInfo().then((userInfo) => {
-      if (userInfo) {
-        login(userInfo);
-      }
-    });
-  }, []);
+    // 避免在 /login 頁面重複導航
+    if (location.pathname === "/login") {
+      return;
+    }
+
+    fetchUserInfo()
+      .then((userInfo) => {
+        if (userInfo) {
+          console.log("userInfo:", userInfo)
+          login(userInfo);
+        } else {
+          navigate("/login");
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to fetch user info:", error);
+        navigate("/login");
+      });
+  }, [navigate, location.pathname]);
 
   const login = (userInfo: User) => {
     setUser(userInfo);
@@ -27,6 +37,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     setUser(null);
+    navigate("/login"); // 登出時也導航到 /login
   };
 
   return (

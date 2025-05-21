@@ -41,7 +41,7 @@ export default function Layout({
       {user && (
         <div className="fixed top-4 right-4 z-50">
           <UserAvatar
-            username={user.username}
+            username={user.name}
             email={user.email}
             avatarUrl={user.avatarUrl}
             onLogout={logout}

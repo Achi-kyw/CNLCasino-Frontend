@@ -7,25 +7,24 @@ import Home from "./home";
 import CreateRoom from "./create-room";
 import JoinRoom from "./join-room";
 import { UserProvider } from "@/context/user-context";
-import PokerCardTest from './pokercard_test';
-import EllipseTable  from "./ovaltable";
+import PokerCardTest from "./pokercard_test";
+import EllipseTable from "./ovaltable";
+import Login from "./login";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <UserProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <UserProvider>
         <Routes>
+          <Route path="/login" element={<Login />} />
           <Route path="/" element={<Home />} />
           <Route path="/create" element={<CreateRoom />} />
           <Route path="/join" element={<JoinRoom />} />
           <Route path="/pokercard_test" element={<PokerCardTest />} />
-          <Route
-            path="/gameTable"
-            element={<EllipseTable playerCount={5} />}
-          />
+          <Route path="/gameTable" element={<EllipseTable playerCount={5} />} />
         </Routes>
         <Toaster />
-      </BrowserRouter>
-    </UserProvider>
+      </UserProvider>
+    </BrowserRouter>
   </StrictMode>
 );
