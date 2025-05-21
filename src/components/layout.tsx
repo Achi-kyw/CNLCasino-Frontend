@@ -19,7 +19,7 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col">
-      <header className="container mx-auto py-6 px-6">
+      <header className="container mx-auto py-6 px-6" style={{paddingLeft: 10}}>
         <div className="flex justify-between items-center">
           {showBackButton ? (
             <Link
