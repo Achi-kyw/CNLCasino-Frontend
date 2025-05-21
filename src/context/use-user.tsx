@@ -8,7 +8,7 @@ export interface User {
 
 interface UserContextType {
   user: User | null;
-  login: (username: string, email: string, avatarUrl?: string) => void;
+  login: (userInfo: User) => void;
   logout: () => void;
 }
 

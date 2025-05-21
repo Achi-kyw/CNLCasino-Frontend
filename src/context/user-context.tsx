@@ -1,7 +1,8 @@
-"use client"
+"use client";
 
-import { useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react";
 import { type User, UserContext } from "./use-user";
+import { fetchUserInfo } from "@/lib/api";
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(() => {
@@ -9,25 +10,28 @@ export function UserProvider({ children }: { children: ReactNode }) {
     return {
       email: "test@gmail.com",
       username: "CNL 2025 Team7",
-    }
-  })
+    };
+  });
 
-  // useEffect(() => {
-    // fetch user
-    // login() if fetch success
-  // }, []);
+  useEffect(() => {
+    fetchUserInfo().then((userInfo) => {
+      if (userInfo) {
+        login(userInfo);
+      }
+    });
+  }, []);
 
-  const login = (username: string, email: string, avatarUrl?: string) => {
-    setUser({
-      email,
-      username,
-      avatarUrl,
-    })
-  }
+  const login = (userInfo: User) => {
+    setUser(userInfo);
+  };
 
   const logout = () => {
-    setUser(null)
-  }
+    setUser(null);
+  };
 
-  return <UserContext.Provider value={{ user, login, logout }}>{children}</UserContext.Provider>
+  return (
+    <UserContext.Provider value={{ user, login, logout }}>
+      {children}
+    </UserContext.Provider>
+  );
 }
