@@ -10,7 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Copy, Share2 } from "lucide-react";
+import { Copy } from "lucide-react";
 import { RoomCode } from "@/components/room-code";
 import Layout from "@/components/layout";
 import { toast } from "sonner";
@@ -73,20 +73,14 @@ export default function CreateRoom() {
                   <RoomCode code={roomCode} />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <Button
+                <Button
                     variant="outline"
-                    className="border-purple-600 text-purple-400 hover:bg-purple-900/20"
+                    className="w-full border-purple-600 text-purple-400 hover:bg-purple-900/20"
                     onClick={copyRoomCode}
                   >
                     <Copy className="mr-2 h-4 w-4" />
                     複製代碼
                   </Button>
-                  <Button className="bg-green-600 hover:bg-green-700">
-                    <Share2 className="mr-2 h-4 w-4" />
-                    分享邀請
-                  </Button>
-                </div>
 
                 <Button className="w-full bg-blue-600 hover:bg-blue-700">
                   進入房間

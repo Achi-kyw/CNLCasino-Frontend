@@ -13,7 +13,7 @@ export function RoomCode({ code, className }: RoomCodeProps) {
       {code.split("").map((char, index) => (
         <div
           key={index}
-          className="w-10 h-12 flex items-center justify-center bg-gray-700 rounded-md border border-purple-500 text-xl font-mono font-bold"
+          className="w-10 h-12 flex items-center justify-center bg-gray-100 rounded-md border border-gray-600 text-xl font-mono font-bold"
         >
           {char}
         </div>
