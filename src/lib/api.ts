@@ -1,0 +1,131 @@
+import type { User } from "@/context/use-user";
+
+// API 基礎 URL
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
+
+// 獲取用戶資訊
+export const fetchUserInfo = async (): Promise<User | void> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/user`, {
+      method: "GET",
+      credentials: "include",
+    });
+    if (response.ok) {
+      const data = await response.json();
+      return data;
+    } else {
+      return;
+    }
+  } catch (error) {
+    console.log("fetchUserInfo: failed", error);
+    return;
+  }
+};
+
+// 定義統一的 API 回應型別
+interface ApiResponse {
+  success: boolean;
+  message: string;
+  room_id?: string; // createRoom 專用
+  game_type?: string; // createRoom 專用
+  options?: Record<string, unknown>; // createRoom 專用
+}
+
+// 定義房間 API 請求的資料型別
+interface CreateRoomRequest {
+  game_type: string; // 遊戲類型
+  options: Record<string, unknown>; // 房間選項
+}
+
+interface JoinRoomRequest {
+  roomId: string; // 房間 ID
+}
+
+interface LeaveRoomRequest {
+  roomId: string; // 房間 ID
+}
+
+// 錯誤處理函數
+const handleApiError = async (response: Response): Promise<ApiResponse> => {
+  if (!response.ok) {
+    try {
+      const data: ApiResponse = await response.json();
+      return {
+        success: false,
+        message:
+          data.message || `API request failed with status ${response.status}`,
+      };
+    } catch {
+      return {
+        success: false,
+        message: `Network error: ${response.statusText}`,
+      };
+    }
+  }
+  return response.json();
+};
+
+// API 函數：創建房間
+export const createRoom = async ({
+  game_type,
+  options,
+}: CreateRoomRequest): Promise<ApiResponse> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/rooms`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ game_type, options }),
+    });
+    return handleApiError(response);
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Network error",
+    };
+  }
+};
+
+// API 函數：加入房間
+export const joinRoom = async ({
+  roomId,
+}: JoinRoomRequest): Promise<ApiResponse> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/rooms/join`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ roomId }),
+    });
+    return handleApiError(response);
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Network error",
+    };
+  }
+};
+
+// API 函數：離開房間
+export const leaveRoom = async ({
+  roomId,
+}: LeaveRoomRequest): Promise<ApiResponse> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/rooms/leave`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ roomId }),
+    });
+    return handleApiError(response);
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Network error",
+    };
+  }
+};
