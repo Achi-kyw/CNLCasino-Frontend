@@ -21,7 +21,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/pokercard_test" element={<PokerCardTest />} />
           <Route
             path="/gameTable"
-            element={<EllipseTable playerCount={10} />}
+            element={<EllipseTable playerCount={3} />}
           />
         </Routes>
         <Toaster />

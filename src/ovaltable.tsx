@@ -1,9 +1,19 @@
 "use client";
 
-import React from "react";
 import { PokerActionButtons } from "@/components/poker-action-button";
 import { PlayerOnTable } from "@/components/playerOnTable"; // adjust the path if needed
 import type { Rank, Suit } from "@/components/pokercard";
+import { CommunityCards, type Phase } from "@/components/community-card";
+
+const communityCards: { rank: Rank; suit: Suit }[] = [
+  { rank: "A", suit: "hearts" },
+  { rank: "K", suit: "clubs" },
+  { rank: "Q", suit: "spades" },
+  { rank: "2", suit: "diamonds" },
+  { rank: "7", suit: "hearts" },
+];
+
+const phase: Phase = "pre-flop";
 
 type EllipseTableProps = {
   playerCount: number; // 2–10
@@ -37,6 +47,7 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
       { rank: "Q", suit: "spades" },
       { rank: "K", suit: "hearts" },
     ],
+    lastAction: "check 100",
   }));
 
   // Identify the "bottom-center" player (max Y)
@@ -61,6 +72,9 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
 
   return (
     <div className="relative flex items-center justify-center min-h-screen bg-gray-300">
+      <div className="absolute z-40 top-[340px] left-1/2 -translate-x-1/2">
+        <CommunityCards phase={phase} cards={communityCards} />
+      </div>
       <svg width={width} height={height} style={{ overflow: "visible" }}>
         {/* Poker table ellipse */}
         <ellipse
