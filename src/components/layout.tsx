@@ -10,7 +10,7 @@ interface LayoutProps {
 export default function Layout({ children, showBackButton = false }: LayoutProps) {
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col">
-      <header className="container mx-auto py-6">
+      <header className="container mx-auto py-6" style={{paddingLeft: 10}}>
         {showBackButton ? (
           <Link to="/" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
             <ArrowLeft className="h-5 w-5" />
