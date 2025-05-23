@@ -171,3 +171,7 @@ export interface GameState {
   host_id: string;
   message?: string; // 僅在玩家不在遊戲中時存在
 }
+
+export function StartGame(room_id: string) {
+  socket.emit("start_game_request", { room_id });
+}
