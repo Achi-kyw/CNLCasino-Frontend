@@ -15,7 +15,7 @@ import { RoomCode } from "@/components/room-code";
 import Layout from "@/components/layout";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import { createRoom, fetchUserInfo } from "@/lib/api";
+import { createRoom, fetchUserInfo, joinRoom } from "@/lib/api";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -116,7 +116,20 @@ export default function CreateRoom() {
 
   const enterRoom = () => {
     if (roomCode) {
-      navigate(`/rooms/${roomCode}`);
+      joinRoom({
+        roomId: roomCode,
+      })
+        .then((response) => {
+          if (!response.success) {
+            throw new Error(response.message || "加入房間失敗");
+          }
+          toast.success("成功加入房間");
+          // navigate(`/rooms/${roomCode}`);
+        })
+        .catch((error) => {
+          console.log(error);
+          toast.error("加入房間失敗, 請確認房間代碼是否正確");
+        });
     }
   };
 

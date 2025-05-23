@@ -57,23 +57,24 @@ export default function JoinRoom() {
     console.log(values.roomCode);
 
     setIsJoining(true);
-    try {
-      const response = await joinRoom({
-        roomId: values.roomCode,
+
+    joinRoom({
+      roomId: values.roomCode,
+    })
+      .then((response) => {
+        if (!response.success) {
+          throw new Error(response.message || "加入房間失敗");
+        }
+        toast.success("成功加入房間");
+        // navigate(`/rooms/${values.roomCode}`);
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error("加入房間失敗, 請確認房間代碼是否正確");
+      })
+      .finally(() => {
+        setIsJoining(false);
       });
-
-      if (!response.success) {
-        throw new Error(response.message || "加入房間失敗");
-      }
-
-      toast.success("成功加入房間");
-      navigate(`/rooms/${values.roomCode}`);
-    } catch (error) {
-      console.log(error);
-      toast.error("加入房間失敗, 請確認房間代碼是否正確");
-    } finally {
-      setIsJoining(false);
-    }
   };
 
   return (

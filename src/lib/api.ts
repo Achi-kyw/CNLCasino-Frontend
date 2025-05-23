@@ -101,6 +101,7 @@ export const joinRoom = async ({
   roomId,
 }: JoinRoomRequest): Promise<ApiResponse> => {
   try {
+    console.log(`${API_BASE_URL}/api/rooms/${roomId}/join`);
     const response = await fetch(`${API_BASE_URL}/api/rooms/${roomId}/join`, {
       method: "POST",
       credentials: "include",
