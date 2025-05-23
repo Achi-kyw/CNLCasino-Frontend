@@ -16,14 +16,15 @@ export function UserProvider({ children }: { children: ReactNode }) {
     // 監聽 texas_holdem_update 事件
     socket.on("texas_holdem_update", (data: GameState) => {
       console.log("收到遊戲狀態更新:", data);
-      setGameState(data);
+      if (data.player_id === user?.email)
+        setGameState(data);
     });
 
     // 清理
-    // return () => {
-    //   socket.off("texas_holdem_update");
-    // };
-  }, []);
+    return () => {
+      socket.off("texas_holdem_update");
+    };
+  }, [user?.email]);
 
   useEffect(() => {
     // 避免在 /login 頁面重複導航

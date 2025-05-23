@@ -6,20 +6,24 @@ import { useUser } from "./context/use-user";
 import { useEffect, useState } from "react";
 import type { PublicPlayerData } from "./lib/api";
 
-interface GamePreparationPageProps {
-  isRoomMaster: boolean;
-}
 
-export default function GamePreparationPage({
-  isRoomMaster,
-}: GamePreparationPageProps) {
+export default function GamePreparationPage() {
   const room_id = useParams().roomId;
-  const { gameState } = useUser();
+  const { user, gameState } = useUser();
   const [players, setPlayer] = useState<PublicPlayerData[]>([]);
 
   useEffect(() => {
-    if (gameState) setPlayer(gameState?.players);
-  }, [gameState]);
+    if (gameState) {
+      if (gameState.room_id !== room_id) {
+        console.error(
+          "gameState.room_id !== room_id",
+          gameState.room_id,
+          room_id
+        );
+      }
+      setPlayer(gameState?.players);
+    }
+  }, [gameState, room_id]);
 
   const handleStartGame = () => {
     // send start game signal
@@ -43,7 +47,7 @@ export default function GamePreparationPage({
           ))}
         </div>
 
-        {isRoomMaster ? (
+        {gameState?.host_id === user?.email ? (
           <Button className="w-full mt-6" onClick={handleStartGame}>
             開始遊戲
           </Button>

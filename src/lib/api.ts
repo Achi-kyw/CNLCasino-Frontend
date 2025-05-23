@@ -167,6 +167,7 @@ export interface GameState {
   dealer_sid_for_display: string | null;
   round_active_players_sids_in_order_DEBUG: string[];
   options: Record<string, unknown>;
-  my_sid_debug: string;
+  player_id: string;
+  host_id: string;
   message?: string; // 僅在玩家不在遊戲中時存在
 }
