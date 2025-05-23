@@ -10,6 +10,7 @@ import { UserProvider } from "@/context/user-context";
 import PokerCardTest from "./pokercard_test";
 import EllipseTable from "./ovaltable";
 import Login from "./login";
+import GamePreparationPage from "./gameprepare";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -21,10 +22,8 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/create" element={<CreateRoom />} />
           <Route path="/join" element={<JoinRoom />} />
           <Route path="/pokercard_test" element={<PokerCardTest />} />
-          <Route
-            path="/gameTable"
-            element={<EllipseTable playerCount={3} />}
-          />
+          <Route path="/gameTable" element={<EllipseTable playerCount={3} />} />
+          <Route path="/gamePrepare" element={<GamePreparationPage isRoomMaster />} />
         </Routes>
         <Toaster />
       </UserProvider>

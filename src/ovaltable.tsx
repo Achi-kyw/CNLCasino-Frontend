@@ -103,12 +103,12 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
       <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-800 border-t border-gray-700 py-4">
         <div className="flex justify-center">
           <PokerActionButtons
-            onAction={handleAction}
-            canCheck={false}
-            callAmount={50}
-            minRaise={20}
-            maxRaise={1000}
-          />
+        onAction={handleAction}
+        canCheck={false}
+        callAmount={50}
+        minRaise={20}
+        maxRaise={1000}
+      />
         </div>
       </div>
     </div>

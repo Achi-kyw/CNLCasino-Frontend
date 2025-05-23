@@ -37,8 +37,8 @@ import { joinRoom } from "./lib/api";
 const formSchema = z.object({
   roomCode: z
     .string()
-    .length(6, { message: "房間代碼必須是 6 位" })
-    .regex(/^[A-Z0-9]+$/, { message: "房間代碼僅限字母和數字" }),
+    .length(8, { message: "房間代碼必須是 8 位" })
+    .regex(/^[A-Z0-9a-z]+$/, { message: "房間代碼僅限字母和數字" }),
 });
 
 export default function JoinRoom() {
@@ -105,17 +105,17 @@ export default function JoinRoom() {
                       </FormLabel>
                       <FormControl>
                         <InputOTP
-                          maxLength={6}
+                          maxLength={8}
                           pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
                           value={field.value}
                           onChange={field.onChange}
                         >
                           <InputOTPGroup>
-                            {[...Array(6)].map((_, i) => (
+                            {[...Array(8)].map((_, i) => (
                               <InputOTPSlot
                                 key={i}
                                 index={i}
-                                className="w-14 h-14 text-xl font-semibold text-white"
+                                className="w-12 h-14 text-xl font-semibold text-white"
                               />
                             ))}
                           </InputOTPGroup>
