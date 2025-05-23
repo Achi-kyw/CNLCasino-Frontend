@@ -16,8 +16,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     // 監聽 texas_holdem_update 事件
     socket.on("texas_holdem_update", (data: GameState) => {
       console.log("收到遊戲狀態更新:", data);
-      if (data.player_id === user?.email)
-        setGameState(data);
+      if (data.player_id === user?.email) setGameState(data);
     });
 
     // 清理
@@ -54,6 +53,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     setUser(null);
+    socket.disconnect();
     navigate("/login"); // 登出時也導航到 /login
   };
 
