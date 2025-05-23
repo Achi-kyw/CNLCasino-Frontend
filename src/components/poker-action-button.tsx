@@ -9,74 +9,86 @@ type ActionType = "check" | "call" | "raise" | "fold" | "bet";
 type PokerActionButtonsProps = {
   onAction: (action: ActionType, amount?: number) => void;
   canCheck: boolean;
+  canBet: boolean;
+  canRaise: boolean;
   callAmount: number;
-  minRaise?: number;
-  maxRaise?: number;
+  minRaise: number;
+  maxRaise: number;
+  bigBlind: number;
 };
 
 export function PokerActionButtons({
   onAction,
   canCheck,
+  canBet,
+  canRaise,
   callAmount,
-  minRaise = 20,
-  maxRaise = 1000,
+  minRaise,
+  maxRaise,
+  bigBlind,
 }: PokerActionButtonsProps) {
-  const [showRaiseInput, setShowRaiseInput] = useState(false);
-  const [raiseAmount, setRaiseAmount] = useState<number | "">(minRaise);
+  const [showAmountInput, setShowAmountInput] = useState<
+    "bet" | "raise" | null
+  >(null);
+  const [amount, setAmount] = useState<number | "">(minRaise);
   const [error, setError] = useState<string | null>(null);
 
-  const handleRaiseConfirm = () => {
-    if (raiseAmount === "") {
-      setError("Please enter a raise amount.");
+  const handleConfirm = () => {
+    if (amount === "") {
+      setError("請輸入金額");
       return;
     }
 
-    if (raiseAmount < minRaise || raiseAmount > maxRaise) {
-      setError(`Raise must be between $${minRaise} and $${maxRaise}.`);
+    if (amount < minRaise || amount > maxRaise) {
+      setError(`金額必須介於 $${minRaise} 和 $${maxRaise} 之間`);
       return;
     }
 
-    onAction("raise", raiseAmount);
-    setShowRaiseInput(false);
-    setRaiseAmount(minRaise);
+    onAction(showAmountInput!, amount);
+    setShowAmountInput(null);
+    setAmount(minRaise);
     setError(null);
   };
 
   return (
     <div className="flex flex-col items-center mt-6 gap-2 text-white">
-      {!showRaiseInput ? (
+      {!showAmountInput ? (
         <div className="flex flex-wrap gap-4 justify-center">
           {canCheck ? (
             <Button
               variant="outline"
               onClick={() => onAction("check")}
-              className="w-24 border-gray-600 text-white hover:bg-gray-700"
+              className="w-24 border-gray-500 text-black hover:bg-gray-700"
             >
               Check
             </Button>
           ) : (
             <Button
               variant="outline"
-              onClick={() => onAction("call")}
+              onClick={() => onAction("call", callAmount)}
               className="w-24 border-green-600 text-green-400 hover:bg-green-800"
             >
               Call ${callAmount}
             </Button>
           )}
 
-          <Button
-            onClick={() => setShowRaiseInput(true)}
-            className="w-24 bg-yellow-600 hover:bg-yellow-700 text-white"
-          >
-            Raise
-          </Button>
+          {canBet && (
+            <Button
+              onClick={() => setShowAmountInput("bet")}
+              className="w-24 bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Bet
+            </Button>
+          )}
 
-          <Button
-            onClick={() => onAction("bet", raiseAmount as number)}
-            className="w-24 bg-blue-600 hover:bg-blue-700 text-white"
-          >
-            Bet
-          </Button>
+          {canRaise && (
+            <Button
+              onClick={() => setShowAmountInput("raise")}
+              className="w-24 bg-yellow-600 hover:bg-yellow-700 text-white"
+            >
+              Raise
+            </Button>
+          )}
 
           <Button
             variant="destructive"
@@ -94,23 +106,23 @@ export function PokerActionButtons({
               className="w-24 bg-gray-800 border border-gray-600 text-white placeholder:text-gray-400"
               min={minRaise}
               max={maxRaise}
-              value={raiseAmount}
+              value={amount}
               onChange={(e) => {
                 const val = e.target.value;
-                setRaiseAmount(val === "" ? "" : parseInt(val, 10));
+                setAmount(val === "" ? "" : parseInt(val, 10));
                 setError(null);
               }}
               placeholder={`$${minRaise} - $${maxRaise}`}
             />
             <Button
-              onClick={handleRaiseConfirm}
+              onClick={handleConfirm}
               className="bg-green-600 hover:bg-green-700 text-white"
             >
               Confirm
             </Button>
             <Button
               variant="ghost"
-              onClick={() => setShowRaiseInput(false)}
+              onClick={() => setShowAmountInput(null)}
               className="text-gray-400 hover:text-white"
             >
               Cancel
