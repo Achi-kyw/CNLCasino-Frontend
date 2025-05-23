@@ -1,8 +1,15 @@
 import type { User } from "@/context/use-user";
+import { io, Socket } from "socket.io-client";
 
 // API 基礎 URL
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
+
+// 初始化 Socket.IO 客户端
+export const socket: Socket = io(API_BASE_URL, {
+  autoConnect: false, // 手动控制连接
+  withCredentials: true, // 如果需要发送凭证（如 cookies）
+});
 
 // 獲取用戶資訊
 export const fetchUserInfo = async (): Promise<User | void> => {

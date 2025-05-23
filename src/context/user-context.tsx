@@ -3,12 +3,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { type User, UserContext } from "./use-user";
-import { fetchUserInfo } from "@/lib/api";
+import { fetchUserInfo, socket } from "@/lib/api";
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+
 
   useEffect(() => {
     // 避免在 /login 頁面重複導航
@@ -21,6 +23,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
         if (userInfo) {
           console.log("userInfo:", userInfo)
           login(userInfo);
+          socket.connect();
         } else {
           navigate("/login");
         }
