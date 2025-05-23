@@ -48,8 +48,10 @@ export default function GamePreparationPage() {
         </div>
 
         {gameState?.host_id === user?.email ? (
-          <Button className="w-full mt-6" onClick={handleStartGame}>
-            開始遊戲
+          <Button className="w-full mt-6" onClick={handleStartGame}
+            disabled={players.length < 2}
+          >
+            {players.length > 2 ? "開始遊戲": "等待玩家加入"}
           </Button>
         ) : (
           <p className="mt-6 text-yellow-400">請等待房主開始遊戲...</p>
