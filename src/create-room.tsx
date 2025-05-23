@@ -15,7 +15,7 @@ import { RoomCode } from "@/components/room-code";
 import Layout from "@/components/layout";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import { createRoom } from "@/lib/api";
+import { createRoom, fetchUserInfo } from "@/lib/api";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -30,26 +30,29 @@ import {
 import { Input } from "@/components/ui/input";
 
 // 定義表單 schema
-const formSchema = z.object({
-  buyIn: z
-    .number({ invalid_type_error: "買入金額必須是數字" })
-    .int({ message: "買入金額必須是整數" })
-    .positive({ message: "買入金額必須是正數" }),
-  smallBlind: z
-    .number({ invalid_type_error: "小盲注必須是數字" })
-    .int({ message: "小盲注必須是整數" })
-    .positive({ message: "小盲注必須是正數" }),
-  bigBlind: z
-    .number({ invalid_type_error: "大盲注必須是數字" })
-    .int({ message: "大盲注必須是整數" })
-    .positive({ message: "大盲注必須是正數" }),
-}).refine((data) => data.smallBlind < data.bigBlind, {
-  message: "大盲注必須大於小盲注",
-  path: ["bigBlind"],
-}).refine((data) => data.buyIn >= data.bigBlind * 10, {
-  message: "買入金額必須至少為大盲注的10倍",
-  path: ["buyIn"],
-});
+const formSchema = z
+  .object({
+    buyIn: z
+      .number({ invalid_type_error: "買入金額必須是數字" })
+      .int({ message: "買入金額必須是整數" })
+      .positive({ message: "買入金額必須是正數" }),
+    smallBlind: z
+      .number({ invalid_type_error: "小盲注必須是數字" })
+      .int({ message: "小盲注必須是整數" })
+      .positive({ message: "小盲注必須是正數" }),
+    bigBlind: z
+      .number({ invalid_type_error: "大盲注必須是數字" })
+      .int({ message: "大盲注必須是整數" })
+      .positive({ message: "大盲注必須是正數" }),
+  })
+  .refine((data) => data.smallBlind < data.bigBlind, {
+    message: "大盲注必須大於小盲注",
+    path: ["bigBlind"],
+  })
+  .refine((data) => data.buyIn >= data.bigBlind * 10, {
+    message: "買入金額必須至少為大盲注的10倍",
+    path: ["buyIn"],
+  });
 
 export default function CreateRoom() {
   const [roomCode, setRoomCode] = useState("");
@@ -74,6 +77,20 @@ export default function CreateRoom() {
         small_blind: values.smallBlind,
         big_blind: values.bigBlind,
       };
+      fetchUserInfo()
+        .then((userInfo) => {
+          if (userInfo) {
+            console.log("userInfo:", userInfo);
+          } else {
+            // navigate("/login");
+            console.log("userInfo failed:", userInfo);
+          }
+        })
+        .catch((error) => {
+          console.error("Failed to fetch user info:", error);
+          // navigate("/login");
+        });
+
       const response = await createRoom({
         game_type: "texas_holdem",
         options,
@@ -118,20 +135,27 @@ export default function CreateRoom() {
           <CardContent className="space-y-6">
             {!roomCode ? (
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <form
+                  onSubmit={form.handleSubmit(onSubmit)}
+                  className="space-y-4"
+                >
                   <FormField
                     control={form.control}
                     name="buyIn"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-300">買入金額（Buy-in）</FormLabel>
+                        <FormLabel className="text-gray-300">
+                          買入金額（Buy-in）
+                        </FormLabel>
                         <FormControl>
                           <Input
                             type="number"
                             className="text-white bg-gray-900 border-gray-700 placeholder:text-gray-500"
                             placeholder="輸入買入金額（例如 1000）"
                             {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value))}
+                            onChange={(e) =>
+                              field.onChange(parseInt(e.target.value))
+                            }
                           />
                         </FormControl>
                         <FormMessage />
@@ -143,14 +167,18 @@ export default function CreateRoom() {
                     name="smallBlind"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-300">小盲注（Small Blind）</FormLabel>
+                        <FormLabel className="text-gray-300">
+                          小盲注（Small Blind）
+                        </FormLabel>
                         <FormControl>
                           <Input
                             type="number"
                             className="text-white bg-gray-900 border-gray-700 placeholder:text-gray-500"
                             placeholder="輸入小盲注（例如 10）"
                             {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value))}
+                            onChange={(e) =>
+                              field.onChange(parseInt(e.target.value))
+                            }
                           />
                         </FormControl>
                         <FormMessage />
@@ -162,14 +190,18 @@ export default function CreateRoom() {
                     name="bigBlind"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-300">大盲注（Big Blind）</FormLabel>
+                        <FormLabel className="text-gray-300">
+                          大盲注（Big Blind）
+                        </FormLabel>
                         <FormControl>
                           <Input
                             type="number"
                             className="text-white bg-gray-900 border-gray-700 placeholder:text-gray-500"
                             placeholder="輸入大盲注（例如 20）"
                             {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value))}
+                            onChange={(e) =>
+                              field.onChange(parseInt(e.target.value))
+                            }
                           />
                         </FormControl>
                         <FormMessage />

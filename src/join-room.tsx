@@ -14,7 +14,6 @@ import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import { joinRoom } from "@/lib/api";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -32,6 +31,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+import { joinRoom } from "./lib/api";
 
 // 定義表單 schema
 const formSchema = z.object({
@@ -99,7 +99,9 @@ export default function JoinRoom() {
                   name="roomCode"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-200 flex justify-center">房間代碼</FormLabel>
+                      <FormLabel className="text-gray-200 flex justify-center">
+                        房間代碼
+                      </FormLabel>
                       <FormControl>
                         <InputOTP
                           maxLength={6}

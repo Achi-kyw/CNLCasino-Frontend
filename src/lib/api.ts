@@ -74,6 +74,7 @@ export const createRoom = async ({
   try {
     const response = await fetch(`${API_BASE_URL}/api/rooms`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
@@ -95,6 +96,7 @@ export const joinRoom = async ({
   try {
     const response = await fetch(`${API_BASE_URL}/api/rooms/${roomId}/join`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
@@ -116,6 +118,7 @@ export const leaveRoom = async ({
   try {
     const response = await fetch(`${API_BASE_URL}/rooms/leave`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
