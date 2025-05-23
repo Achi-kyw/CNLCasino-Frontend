@@ -124,7 +124,7 @@ export default function CreateRoom() {
             throw new Error(response.message || "加入房間失敗");
           }
           toast.success("成功加入房間");
-          // navigate(`/rooms/${roomCode}`);
+          navigate(`/rooms/${roomCode}`);
         })
         .catch((error) => {
           console.log(error);

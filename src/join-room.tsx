@@ -66,7 +66,7 @@ export default function JoinRoom() {
           throw new Error(response.message || "加入房間失敗");
         }
         toast.success("成功加入房間");
-        // navigate(`/rooms/${values.roomCode}`);
+        navigate(`/rooms/${values.roomCode}`);
       })
       .catch((error) => {
         console.log(error);
