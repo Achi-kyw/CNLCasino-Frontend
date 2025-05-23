@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-type ActionType = "check" | "call" | "raise" | "fold";
+type ActionType = "check" | "call" | "raise" | "fold" | "bet";
 
 type PokerActionButtonsProps = {
   onAction: (action: ActionType, amount?: number) => void;
@@ -43,14 +43,14 @@ export function PokerActionButtons({
   };
 
   return (
-    <div className="flex flex-col items-center mt-6 gap-2">
+    <div className="flex flex-col items-center mt-6 gap-2 text-white">
       {!showRaiseInput ? (
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4 justify-center">
           {canCheck ? (
             <Button
               variant="outline"
               onClick={() => onAction("check")}
-              className="w-24"
+              className="w-24 border-gray-600 text-white hover:bg-gray-700"
             >
               Check
             </Button>
@@ -58,24 +58,30 @@ export function PokerActionButtons({
             <Button
               variant="outline"
               onClick={() => onAction("call")}
-              className="w-24"
+              className="w-24 border-green-600 text-green-400 hover:bg-green-800"
             >
               Call ${callAmount}
             </Button>
           )}
 
           <Button
-            variant="default"
             onClick={() => setShowRaiseInput(true)}
-            className="w-24"
+            className="w-24 bg-yellow-600 hover:bg-yellow-700 text-white"
           >
             Raise
           </Button>
 
           <Button
+            onClick={() => onAction("bet", raiseAmount as number)}
+            className="w-24 bg-blue-600 hover:bg-blue-700 text-white"
+          >
+            Bet
+          </Button>
+
+          <Button
             variant="destructive"
             onClick={() => onAction("fold")}
-            className="w-24"
+            className="w-24 bg-red-600 hover:bg-red-700 text-white"
           >
             Fold
           </Button>
@@ -85,7 +91,7 @@ export function PokerActionButtons({
           <div className="flex gap-2 items-center">
             <Input
               type="number"
-              className="w-24"
+              className="w-24 bg-gray-800 border border-gray-600 text-white placeholder:text-gray-400"
               min={minRaise}
               max={maxRaise}
               value={raiseAmount}
@@ -94,13 +100,23 @@ export function PokerActionButtons({
                 setRaiseAmount(val === "" ? "" : parseInt(val, 10));
                 setError(null);
               }}
+              placeholder={`$${minRaise} - $${maxRaise}`}
             />
-            <Button onClick={handleRaiseConfirm}>Confirm</Button>
-            <Button variant="ghost" onClick={() => setShowRaiseInput(false)}>
+            <Button
+              onClick={handleRaiseConfirm}
+              className="bg-green-600 hover:bg-green-700 text-white"
+            >
+              Confirm
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setShowRaiseInput(false)}
+              className="text-gray-400 hover:text-white"
+            >
               Cancel
             </Button>
           </div>
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-red-400 text-sm">{error}</p>}
         </div>
       )}
     </div>

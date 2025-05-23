@@ -58,23 +58,29 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
     return { x, y, index: i };
   });
 
-  const bottomPlayer = playerPositions.reduce((max, p) =>
-    p.y > max.y ? p : max
-  );
-
   const handleAction = (
-    action: "check" | "call" | "raise" | "fold",
+    action: "check" | "call" | "raise" | "fold" | "bet",
     amount?: number
   ) => {
-    console.log("Player chose:", action, amount);
-    // TODO: integrate with your game logic
+    // Example: send to backend via socket.io or API
+    console.log("Action selected:", action, amount);
+
+    // For socket.io:
+    // socket.emit("game_action", {
+    //   room_id: currentRoomId, // you should define this in your state
+    //   action_type: action,
+    //   payload: amount ? { amount } : {},
+    // });
   };
 
   return (
-    <div className="relative flex items-center justify-center min-h-screen bg-gray-300">
+    <div className="relative flex items-center justify-center min-h-screen bg-gray-900 text-white">
+      {/* Community cards */}
       <div className="absolute z-40 top-[340px] left-1/2 -translate-x-1/2">
         <CommunityCards phase={phase} cards={communityCards} />
       </div>
+
+      {/* Poker table and players */}
       <svg width={width} height={height} style={{ overflow: "visible" }}>
         {/* Poker table ellipse */}
         <ellipse
@@ -82,8 +88,8 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
           cy={centerY}
           rx={rx}
           ry={ry}
-          fill="#14532d"
-          stroke="#0f766e"
+          fill="#064e3b" // emerald-900
+          stroke="#10b981" // emerald-500
           strokeWidth="6"
         />
 
@@ -94,12 +100,16 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
       </svg>
 
       {/* Action buttons under bottom player */}
-      <div className="fixed bottom-8 left-0 right-0 flex justify-center z-50">
-        <PokerActionButtons
-          onAction={handleAction}
-          canCheck={false}
-          callAmount={50}
-        />
+      <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-800 border-t border-gray-700 py-4">
+        <div className="flex justify-center">
+          <PokerActionButtons
+            onAction={handleAction}
+            canCheck={false}
+            callAmount={50}
+            minRaise={20}
+            maxRaise={1000}
+          />
+        </div>
       </div>
     </div>
   );
