@@ -140,3 +140,33 @@ export const leaveRoom = async ({
     };
   }
 };
+
+interface PublicPlayerData {
+  sid: string;
+  name: string;
+  chips: number;
+  current_bet: number;
+  bet_in_current_street: number;
+  is_active_in_round: boolean;
+  is_all_in: boolean;
+  has_acted_this_street: boolean;
+  hand: string[]; // 玩家的手牌，可能為空（非本人或非 showdown 階段）
+}
+
+interface GameState {
+  room_id: string;
+  game_type: string;
+  is_game_in_progress: boolean;
+  players: PublicPlayerData[];
+  community_cards: string[];
+  pot: number;
+  current_turn_sid: string | null;
+  current_street_bet_to_match: number;
+  min_next_raise_increment: number;
+  game_phase: string | null;
+  dealer_sid_for_display: string | null;
+  round_active_players_sids_in_order_DEBUG: string[];
+  options: Record<string, unknown>;
+  my_sid_debug: string;
+  message?: string; // 僅在玩家不在遊戲中時存在
+}
