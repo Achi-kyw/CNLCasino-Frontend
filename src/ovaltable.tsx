@@ -73,8 +73,36 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
     // });
   };
 
+  // Mock game state
+  const gameState = {
+    currentStreetBetToMatch: 100,
+    minNextRaiseIncrement: 50,
+    bigBlind: 40,
+    pot: 320, // ← add this
+  };
+
+  // Mock current player (bottom-center)
+  const currentPlayer = players[0]; // assumes players[0] is you
+
+  const playerBet = currentPlayer?.hand ? 100 : 0; // replace with real per-player bet value
+  const playerChips = currentPlayer.chips;
+
+  const currentBetToMatch = gameState.currentStreetBetToMatch;
+  const minRaiseIncrement = gameState.minNextRaiseIncrement;
+  const canCheck = currentBetToMatch === playerBet;
+  const canBet = currentBetToMatch === 0;
+  const canRaise = currentBetToMatch > 0;
+  const callAmount = Math.max(0, currentBetToMatch - playerBet);
+  const minRaise = currentBetToMatch + minRaiseIncrement;
+  const maxRaise = playerChips + playerBet; // All-in allowed
+
   return (
     <div className="relative flex items-center justify-center min-h-screen bg-gray-900 text-white">
+      <div className="absolute z-50 top-[240px] left-1/2 -translate-x-1/2 text-center">
+        <div className="bg-yellow-400 text-black px-6 py-2 rounded-full shadow-lg text-2xl font-bold">
+          Pot: ${gameState.pot}
+        </div>
+      </div>
       {/* Community cards */}
       <div className="absolute z-40 top-[340px] left-1/2 -translate-x-1/2">
         <CommunityCards phase={phase} cards={communityCards} />
@@ -103,12 +131,15 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
       <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-800 border-t border-gray-700 py-4">
         <div className="flex justify-center">
           <PokerActionButtons
-        onAction={handleAction}
-        canCheck={false}
-        callAmount={50}
-        minRaise={20}
-        maxRaise={1000}
-      />
+            onAction={handleAction}
+            canCheck={canCheck}
+            canBet={canBet}
+            canRaise={canRaise}
+            callAmount={callAmount}
+            minRaise={minRaise}
+            maxRaise={maxRaise}
+            bigBlind={gameState.bigBlind}
+          />
         </div>
       </div>
     </div>

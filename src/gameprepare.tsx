@@ -44,9 +44,7 @@ export default function GamePreparationPage({
     <Layout showBackButton>
       <div className="text-center space-y-4 w-full max-w-md">
         <h2 className="text-2xl font-bold mb-4">等待玩家加入...</h2>
-        <p>
-          房間人數：{readyCount} / {room.players.length}
-        </p>
+        <p>房間人數：{room.players.length}</p>
 
         <div className="grid grid-cols-1 gap-3">
           {room.players.map((player) => (
@@ -54,13 +52,8 @@ export default function GamePreparationPage({
               key={player.id}
               className="flex justify-between items-center p-3 bg-gray-800 rounded-lg"
             >
-              <span>{player.name}</span>
-              <span
-                className={`text-sm font-semibold ${
-                  player.isReady ? "text-green-400" : "text-red-400"
-                }`}
-              >
-                {player.isReady ? "已準備" : "尚未準備"}
+              <span className={`text-sm font-semibold text-green-400`}>
+                {player.name}
               </span>
             </div>
           ))}
