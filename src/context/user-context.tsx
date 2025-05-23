@@ -3,14 +3,27 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { type User, UserContext } from "./use-user";
-import { fetchUserInfo, socket } from "@/lib/api";
+import { fetchUserInfo, socket, type GameState } from "@/lib/api";
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
 
+  const [gameState, setGameState] = useState<GameState | null>(null);
 
+  useEffect(() => {
+    // 監聽 texas_holdem_update 事件
+    socket.on("texas_holdem_update", (data: GameState) => {
+      console.log("收到遊戲狀態更新:", data);
+      setGameState(data);
+    });
+
+    // 清理
+    // return () => {
+    //   socket.off("texas_holdem_update");
+    // };
+  }, []);
 
   useEffect(() => {
     // 避免在 /login 頁面重複導航
@@ -21,9 +34,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
     fetchUserInfo()
       .then((userInfo) => {
         if (userInfo) {
-          console.log("userInfo:", userInfo)
+          console.log("userInfo:", userInfo);
           login(userInfo);
-          socket.connect();
         } else {
           navigate("/login");
         }
@@ -36,6 +48,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   const login = (userInfo: User) => {
     setUser(userInfo);
+    socket.connect();
   };
 
   const logout = () => {
@@ -44,7 +57,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <UserContext.Provider value={{ user, login, logout }}>
+    <UserContext.Provider value={{ user, login, logout, gameState }}>
       {children}
     </UserContext.Provider>
   );

@@ -141,7 +141,7 @@ export const leaveRoom = async ({
   }
 };
 
-interface PublicPlayerData {
+export interface PublicPlayerData {
   sid: string;
   name: string;
   chips: number;
@@ -153,7 +153,7 @@ interface PublicPlayerData {
   hand: string[]; // 玩家的手牌，可能為空（非本人或非 showdown 階段）
 }
 
-interface GameState {
+export interface GameState {
   room_id: string;
   game_type: string;
   is_game_in_progress: boolean;

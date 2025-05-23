@@ -1,3 +1,4 @@
+import type { GameState } from "@/lib/api";
 import { createContext, useContext } from "react";
 
 export interface User {
@@ -10,6 +11,7 @@ interface UserContextType {
   user: User | null;
   login: (userInfo: User) => void;
   logout: () => void;
+  gameState: GameState | null;
 }
 
 export const UserContext = createContext<UserContextType | undefined>(
