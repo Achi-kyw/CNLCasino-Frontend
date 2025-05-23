@@ -93,7 +93,7 @@ export const joinRoom = async ({
   roomId,
 }: JoinRoomRequest): Promise<ApiResponse> => {
   try {
-    const response = await fetch(`${API_BASE_URL}/rooms/join`, {
+    const response = await fetch(`${API_BASE_URL}/api/rooms/${roomId}/join`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
