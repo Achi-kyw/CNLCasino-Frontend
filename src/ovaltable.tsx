@@ -1,100 +1,65 @@
 "use client";
 
 import { PokerActionButtons } from "@/components/poker-action-button";
-import { PlayerOnTable } from "@/components/playerOnTable"; // adjust the path if needed
-import type { Rank, Suit } from "@/components/pokercard";
+import { PlayerOnTable } from "@/components/playerOnTable";
+import { parseCardString } from "./lib/utils"; // <- You should implement this
 import { CommunityCards, type Phase } from "@/components/community-card";
-
-const communityCards: { rank: Rank; suit: Suit }[] = [
-  { rank: "A", suit: "hearts" },
-  { rank: "K", suit: "clubs" },
-  { rank: "Q", suit: "spades" },
-  { rank: "2", suit: "diamonds" },
-  { rank: "7", suit: "hearts" },
-];
+import { useUser } from "./context/use-user";
 
 const phase: Phase = "pre-flop";
 
-type EllipseTableProps = {
-  playerCount: number; // 2–10
-};
-
-type Player = {
-  name: string;
-  avatarUrl?: string;
-  chips: number;
-  isActing: boolean;
-  hand: { rank: Rank; suit: Suit }[];
-};
-
-export default function EllipseTable({ playerCount }: EllipseTableProps) {
+export default function EllipseTable() {
+  const { user, gameState } = useUser();
   const width = 1300;
   const height = 800;
   const centerX = width / 2;
   const centerY = height / 2 - 50;
-
   const rx = width / 2 - 40;
   const ry = height / 2 - 40;
   const disToBorder = 80;
 
-  // Mock players
-  const players: Player[] = Array.from({ length: playerCount }).map((_, i) => ({
-    name: `Player ${i + 1}`,
-    avatarUrl: "",
-    chips: 100 + i * 50,
-    isActing: i === 0,
-    hand: [
-      { rank: "Q", suit: "spades" },
-      { rank: "K", suit: "hearts" },
-    ],
-    lastAction: "check 100",
-  }));
+  if (!gameState || !user) return null;
 
-  // Identify the "bottom-center" player (max Y)
-  const playerPositions = players.map((_, i) => {
-    const angle = (2 * Math.PI * i) / playerCount - Math.PI / 2;
+  const rotatedPlayers = rotatePlayersToCurrentFirst(
+    gameState.players,
+    gameState.player_id
+  );
+
+  const playerPositions = rotatedPlayers.map((_, i) => {
+    const angle = (2 * Math.PI * i) / rotatedPlayers.length - Math.PI / 2;
     const x = centerX - (rx - disToBorder) * Math.cos(angle);
     const y = centerY - (ry - disToBorder) * Math.sin(angle);
     return { x, y, index: i };
   });
 
-  const handleAction = (
-    action: "check" | "call" | "raise" | "fold" | "bet",
-    amount?: number
-  ) => {
-    // Example: send to backend via socket.io or API
-    console.log("Action selected:", action, amount);
+  const currentPlayer = gameState.players.find(
+    (p) => p.sid === gameState.player_id
+  );
+  const playerBet = currentPlayer?.bet ?? 0;
+  const playerChips = currentPlayer?.chips ?? 0;
 
-    // For socket.io:
-    // socket.emit("game_action", {
-    //   room_id: currentRoomId, // you should define this in your state
-    //   action_type: action,
-    //   payload: amount ? { amount } : {},
-    // });
-  };
+  const currentBetToMatch =
+    gameState.current_turn_sid === gameState.player_id
+      ? gameState.current_street_bet_to_match
+      : 0;
 
-  // Mock game state
-  const gameState = {
-    currentStreetBetToMatch: 100,
-    minNextRaiseIncrement: 50,
-    bigBlind: 40,
-    pot: 320, // ← add this
-  };
-
-  // Mock current player (bottom-center)
-  const currentPlayer = players[0]; // assumes players[0] is you
-
-  const playerBet = currentPlayer?.hand ? 100 : 0; // replace with real per-player bet value
-  const playerChips = currentPlayer.chips;
-
-  const currentBetToMatch = gameState.currentStreetBetToMatch;
-  const minRaiseIncrement = gameState.minNextRaiseIncrement;
+  const minRaiseIncrement = gameState.min_next_raise_increment ?? 10;
   const canCheck = currentBetToMatch === playerBet;
   const canBet = currentBetToMatch === 0;
   const canRaise = currentBetToMatch > 0;
   const callAmount = Math.max(0, currentBetToMatch - playerBet);
   const minRaise = currentBetToMatch + minRaiseIncrement;
-  const maxRaise = playerChips + playerBet; // All-in allowed
+  const maxRaise = playerChips + playerBet;
+
+  const communityCards = gameState.community_cards.map(parseCardString);
+
+  const handleAction = (
+    action: "check" | "call" | "raise" | "fold" | "bet",
+    amount?: number
+  ) => {
+    console.log("Action selected:", action, amount);
+    // socket.emit("game_action", { ... })
+  };
 
   return (
     <div className="relative flex items-center justify-center min-h-screen bg-gray-900 text-white">
@@ -103,31 +68,31 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
           Pot: ${gameState.pot}
         </div>
       </div>
-      {/* Community cards */}
+
       <div className="absolute z-40 top-[340px] left-1/2 -translate-x-1/2">
         <CommunityCards phase={phase} cards={communityCards} />
       </div>
 
-      {/* Poker table and players */}
       <svg width={width} height={height} style={{ overflow: "visible" }}>
-        {/* Poker table ellipse */}
         <ellipse
           cx={centerX}
           cy={centerY}
           rx={rx}
           ry={ry}
-          fill="#064e3b" // emerald-900
-          stroke="#10b981" // emerald-500
+          fill="#064e3b"
+          stroke="#10b981"
           strokeWidth="6"
         />
-
-        {/* Player positions */}
         {playerPositions.map(({ x, y, index }) => (
-          <PlayerOnTable key={index} player={players[index]} x={x} y={y} />
+          <PlayerOnTable
+            key={index}
+            player={rotatedPlayers[index]}
+            x={x}
+            y={y}
+          />
         ))}
       </svg>
 
-      {/* Action buttons under bottom player */}
       <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-800 border-t border-gray-700 py-4">
         <div className="flex justify-center">
           <PokerActionButtons
@@ -138,10 +103,19 @@ export default function EllipseTable({ playerCount }: EllipseTableProps) {
             callAmount={callAmount}
             minRaise={minRaise}
             maxRaise={maxRaise}
-            bigBlind={gameState.bigBlind}
+            bigBlind={gameState.options.big_blind as number}
           />
         </div>
       </div>
     </div>
   );
+}
+
+function rotatePlayersToCurrentFirst<T extends { sid: string }>(
+  players: T[],
+  currentPlayerSid: string
+): T[] {
+  const index = players.findIndex((p) => p.sid === currentPlayerSid);
+  if (index === -1) return players;
+  return [...players.slice(index), ...players.slice(0, index)];
 }

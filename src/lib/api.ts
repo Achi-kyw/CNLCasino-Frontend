@@ -172,6 +172,14 @@ export interface GameState {
   message?: string; // 僅在玩家不在遊戲中時存在
 }
 
-export function StartGame(room_id: string) {
-  socket.emit("start_game_request", { room_id });
+export function StartGame(room_id: string): Promise<{ success: boolean }> {
+  return new Promise((resolve) => {
+    socket.emit(
+      "start_game_request",
+      { room_id },
+      (response: { success: boolean }) => {
+        resolve(response);
+      }
+    );
+  });
 }

@@ -1,14 +1,17 @@
 // src/pages/GamePreparationPage.tsx
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useUser } from "./context/use-user";
 import { useEffect, useState } from "react";
-import { StartGame, type PublicPlayerData } from "./lib/api";
+import { type PublicPlayerData, StartGame } from "./lib/api";
+import { toast } from "sonner";
+
 
 export default function GamePreparationPage() {
   const room_id = useParams().roomId;
   const { user, gameState } = useUser();
+  const navigate = useNavigate();
   const [players, setPlayer] = useState<PublicPlayerData[]>([]);
 
   useEffect(() => {
@@ -25,7 +28,17 @@ export default function GamePreparationPage() {
   }, [gameState, room_id]);
 
   const handleStartGame = () => {
-    if (room_id) StartGame(room_id);
+    if (room_id) {
+      StartGame(room_id).then((res) => {
+        if (res?.success) {
+          navigate(`/gameTable/${room_id}`);
+        } else {
+          toast.error(room_id);
+          toast.error(res?.success);
+          toast.error("無法開始遊戲");
+        }
+      });
+    }
   };
 
   return (
@@ -46,12 +59,10 @@ export default function GamePreparationPage() {
         </div>
 
         {gameState?.host_id === user?.email ? (
-          <Button
-            className="w-full mt-6"
-            onClick={handleStartGame}
+          <Button className="w-full mt-6" onClick={handleStartGame}
             disabled={players.length < 2}
           >
-            {players.length >= 2 ? "開始遊戲" : "等待玩家加入"}
+            {players.length >= 2 ? "開始遊戲": "等待玩家加入"}
           </Button>
         ) : (
           <p className="mt-6 text-yellow-400">請等待房主開始遊戲...</p>
