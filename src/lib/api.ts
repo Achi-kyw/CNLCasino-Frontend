@@ -1,6 +1,6 @@
 import type { User } from "@/context/use-user";
 import { io, Socket } from "socket.io-client";
-import { PokerCard, type Rank, type Suit } from "@/components/pokercard";
+import { type Rank, type Suit } from "@/components/pokercard";
 // API 基礎 URL
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
