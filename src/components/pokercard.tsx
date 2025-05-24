@@ -1,6 +1,6 @@
 
 export type Rank = "A" | "K" | "Q" | "J" | "10" | "9" | "8" | "7" | "6" | "5" | "4" | "3" | "2";
-export type Suit = "spades" | "hearts" | "diamonds" | "clubs";
+export type Suit = "S" | "H" | "D" | "C";
 
 const rankMap: Record<Rank, string> = {
   A: "ace",
@@ -17,7 +17,12 @@ const rankMap: Record<Rank, string> = {
   3: "3",
   2: "2",
 };
-
+const suitMap: Record<Suit, string> = {
+  S: "spades",
+  H: "hearts",
+  D: "diamonds",
+  C: "clubs"
+};
 interface PokerCardProps {
   rank?: Rank
   suit?: Suit
@@ -26,12 +31,12 @@ interface PokerCardProps {
 
 export function PokerCard({
   rank = "A",
-  suit = "spades",
+  suit = "S",
   faceDown = false
 }: PokerCardProps
 ) {
   const rankName = rankMap[rank];
-  const suitName = suit;
+  const suitName = suitMap[suit];
   const filename = `${rankName}_of_${suitName}.svg`;
   return faceDown ? (
     <img

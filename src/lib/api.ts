@@ -1,6 +1,6 @@
 import type { User } from "@/context/use-user";
 import { io, Socket } from "socket.io-client";
-
+import { PokerCard, type Rank, type Suit } from "@/components/pokercard";
 // API 基礎 URL
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
@@ -150,7 +150,7 @@ export interface PublicPlayerData {
   is_active_in_round: boolean;
   is_all_in: boolean;
   has_acted_this_street: boolean;
-  hand: string[]; // 玩家的手牌，可能為空（非本人或非 showdown 階段）
+  hand: { rank: Rank; suit: Suit }[]; // 玩家的手牌，可能為空（非本人或非 showdown 階段）
 }
 
 export interface GameState {
@@ -158,7 +158,7 @@ export interface GameState {
   game_type: string;
   is_game_in_progress: boolean;
   players: PublicPlayerData[];
-  community_cards: string[];
+  community_cards: { rank: Rank; suit: Suit }[];
   pot: number;
   current_turn_sid: string | null;
   current_street_bet_to_match: number;

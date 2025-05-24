@@ -2,9 +2,9 @@
 
 import { PokerActionButtons } from "@/components/poker-action-button";
 import { PlayerOnTable } from "@/components/playerOnTable";
-import { parseCardString } from "./lib/utils"; // <- You should implement this
 import { CommunityCards, type Phase } from "@/components/community-card";
 import { useUser } from "./context/use-user";
+import { socket } from "./lib/api";
 
 const phase: Phase = "pre-flop";
 
@@ -35,7 +35,7 @@ export default function EllipseTable() {
   const currentPlayer = gameState.players.find(
     (p) => p.sid === gameState.player_id
   );
-  const playerBet = currentPlayer?.bet ?? 0;
+  const playerBet = currentPlayer?.current_bet ?? 0;
   const playerChips = currentPlayer?.chips ?? 0;
 
   const currentBetToMatch =
@@ -51,14 +51,18 @@ export default function EllipseTable() {
   const minRaise = currentBetToMatch + minRaiseIncrement;
   const maxRaise = playerChips + playerBet;
 
-  const communityCards = gameState.community_cards.map(parseCardString);
+  const communityCards = gameState.community_cards
 
   const handleAction = (
     action: "check" | "call" | "raise" | "fold" | "bet",
     amount?: number
   ) => {
     console.log("Action selected:", action, amount);
-    // socket.emit("game_action", { ... })
+    socket.emit('game_action', {
+      room_id: gameState.room_id,
+      action_type: action, 
+      payload: amount ? {amount: amount} : {}
+  });
   };
 
   return (
