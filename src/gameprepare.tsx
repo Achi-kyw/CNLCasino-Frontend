@@ -24,6 +24,10 @@ export default function GamePreparationPage() {
         );
       }
       setPlayer(gameState?.players);
+
+      if (gameState.is_game_in_progress) {
+        navigate(`/gameTable/${room_id}`);
+      }
     }
   }, [gameState, room_id]);
 

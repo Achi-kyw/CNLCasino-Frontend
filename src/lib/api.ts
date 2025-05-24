@@ -172,6 +172,16 @@ export interface GameState {
   message?: string; // 僅在玩家不在遊戲中時存在
 }
 
+/**
+ * The function `StartGame` sends a request to start a game in a specific room and returns a promise
+ * with a success status.
+ * @param {string} room_id - The `StartGame` function takes a `room_id` parameter of type string. This
+ * function emits a "start_game_request" event with the `room_id` to the socket server and expects a
+ * response with a boolean `success` value. The function returns a Promise that resolves with an object
+ * containing
+ * @returns A Promise is being returned, which resolves to an object with a `success` property of type
+ * boolean.
+ */
 export function StartGame(room_id: string): Promise<{ success: boolean }> {
   return new Promise((resolve) => {
     socket.emit(
