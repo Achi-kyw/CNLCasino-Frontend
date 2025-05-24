@@ -11,6 +11,7 @@ type PokerActionButtonsProps = {
   canCheck: boolean;
   canBet: boolean;
   canRaise: boolean;
+  canCall: boolean;
   callAmount: number;
   minRaise: number;
   maxRaise: number;
@@ -20,12 +21,12 @@ type PokerActionButtonsProps = {
 export function PokerActionButtons({
   onAction,
   canCheck,
+  canCall,
   canBet,
   canRaise,
   callAmount,
   minRaise,
   maxRaise,
-  bigBlind,
 }: PokerActionButtonsProps) {
   const [showAmountInput, setShowAmountInput] = useState<
     "bet" | "raise" | null
@@ -62,7 +63,7 @@ export function PokerActionButtons({
             >
               Check
             </Button>
-          ) : (
+          ) : canCall ? (
             <Button
               variant="outline"
               onClick={() => onAction("call", callAmount)}
@@ -70,7 +71,7 @@ export function PokerActionButtons({
             >
               Call ${callAmount}
             </Button>
-          )}
+          ) : null}
 
           {canBet && (
             <Button
@@ -128,6 +129,20 @@ export function PokerActionButtons({
               Cancel
             </Button>
           </div>
+          {showAmountInput === "raise" && (
+            <p className="text-sm text-gray-300 mb-2 mt-3">
+              Set the amount you want to{" "}
+              <span className="text-yellow-400 font-medium">raise to</span>
+            </p>
+          )}
+
+          {showAmountInput === "bet" && (
+            <p className="text-sm text-gray-300 mb-2 mt-3">
+              Set the amount you want to{" "}
+              <span className="text-blue-400 font-medium">bet</span>
+            </p>
+          )}
+
           {error && <p className="text-red-400 text-sm">{error}</p>}
         </div>
       )}

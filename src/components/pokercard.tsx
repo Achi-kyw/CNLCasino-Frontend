@@ -1,5 +1,5 @@
 
-export type Rank = "A" | "K" | "Q" | "J" | "10" | "9" | "8" | "7" | "6" | "5" | "4" | "3" | "2";
+export type Rank = "A" | "K" | "Q" | "J" | "T" | "9" | "8" | "7" | "6" | "5" | "4" | "3" | "2";
 export type Suit = "S" | "H" | "D" | "C";
 
 const rankMap: Record<Rank, string> = {
@@ -7,7 +7,7 @@ const rankMap: Record<Rank, string> = {
   K: "king",
   Q: "queen",
   J: "jack",
-  10: "10",
+  T: "10",
   9: "9",
   8: "8",
   7: "7",

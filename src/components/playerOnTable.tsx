@@ -2,16 +2,18 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PokerCard, type Rank, type Suit } from "@/components/pokercard";
 import {type PublicPlayerData} from "@/lib/api"
+import { type GameState } from "@/lib/api"; 
 
 type PlayerOnTableProps = {
+  gameState: GameState;
   player: PublicPlayerData;
   x: number;
   y: number;
 };
 
-export function PlayerOnTable({ player, x, y }: PlayerOnTableProps) {
-  const highlightClass = player.is_active_in_round
-    ? "ring-2 ring-yellow-400 ring-offset-2 shadow-yellow-500/80 shadow-lg"
+export function PlayerOnTable({ gameState,player, x, y }: PlayerOnTableProps) {
+  const highlightClass = gameState.current_turn_sid === player.sid
+    ? "ring-3 ring-yellow-400 ring-offset-2 shadow-yellow-500/80 shadow-lg"
     : "border border-purple-400";
   console.log(player.hand);
   return (
