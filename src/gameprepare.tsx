@@ -29,7 +29,7 @@ export default function GamePreparationPage() {
         navigate(`/gameTable/${room_id}`);
       }
     }
-  }, [gameState, room_id]);
+  }, [gameState, navigate, room_id]);
 
   const handleStartGame = () => {
     if (room_id) {

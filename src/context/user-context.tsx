@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useMatch } from "react-router-dom";
 import { type User, UserContext } from "./use-user";
 import { fetchUserInfo, socket, type GameState } from "@/lib/api";
 
@@ -9,6 +9,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
+  const atGameTable = useMatch("/gameTable/:roomId");
 
   const [gameState, setGameState] = useState<GameState | null>(null);
 
@@ -17,13 +18,28 @@ export function UserProvider({ children }: { children: ReactNode }) {
     socket.on("texas_holdem_update", (data: GameState) => {
       console.log("收到遊戲狀態更新:", data);
       if (data.player_id === user?.email) setGameState(data);
+      // else if (!atGameTable && data.is_game_in_progress) {
+      //   setGameState(data);
+      //   navigate(`/gameTable/${data.room_id}`);
+      // }
     });
+
+    socket.on(
+      "rejoined_room_success_socket_event",
+      (data: { room_id: string; game_type: string; message: string }) => {
+        console.log("斷線重連:", data);
+        if (!atGameTable) {
+          navigate(`/gameTable/${data.room_id}`);
+        }
+      }
+    );
 
     // 清理
     return () => {
       socket.off("texas_holdem_update");
+      socket.off("rejoined_room_success_socket_event");
     };
-  }, [user?.email]);
+  }, [atGameTable, navigate, user?.email]);
 
   useEffect(() => {
     // 避免在 /login 頁面重複導航

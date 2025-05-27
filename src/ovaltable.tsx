@@ -9,7 +9,6 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-
 interface Winner {
   name: string;
   sid: string;
@@ -28,7 +27,10 @@ export default function EllipseTable() {
   const [winner, setWinner] = useState<Winner[]>([]);
   const navigate = useNavigate();
   useEffect(() => {
-    const handleGameOver = (results) => {
+    const handleGameOver = (results: {
+      message: string;
+      winners: { sid: string; name: string }[];
+    }) => {
       if (results.message) {
         toast.success(`遊戲結束\n${results.message}`);
       }
