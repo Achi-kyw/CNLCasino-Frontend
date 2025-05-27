@@ -14,6 +14,28 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [gameState, setGameState] = useState<GameState | null>(null);
 
   useEffect(() => {
+    // 事件監聽（可選）
+    socket.on("connect", () => {
+      console.log("連線成功");
+    });
+
+    socket.on("connect_error", (err) => {
+      console.log("連線失敗", err);
+      socket.connect();
+    });
+
+    socket.on("reconnect_attempt", (attempt) => {
+      console.log("正在嘗試第", attempt, "次重連");
+    });
+
+    socket.on("reconnect_failed", () => {
+      console.log("重連失敗");
+    });
+
+    socket.on("disconnect", (reason) => {
+      console.log("Disconnected:", reason);
+    });
+
     // 監聽 texas_holdem_update 事件
     socket.on("texas_holdem_update", (data: GameState) => {
       console.log("收到遊戲狀態更新:", data);
@@ -36,6 +58,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
     // 清理
     return () => {
+      socket.off("connect");
+      socket.off("connect_error");
+      socket.off("reconnect_attempt");
+      socket.off("reconnect_failed");
+      socket.off("disconnect");
       socket.off("texas_holdem_update");
       socket.off("rejoined_room_success_socket_event");
     };

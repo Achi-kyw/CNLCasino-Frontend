@@ -9,6 +9,11 @@ export const API_BASE_URL =
 export const socket: Socket = io(API_BASE_URL, {
   autoConnect: false, // 手动控制连接
   withCredentials: true, // 如果需要发送凭证（如 cookies）
+  transports: ['websocket', 'polling'], // Allow fallback to polling
+  // reconnection: true, // 預設為 true
+  // reconnectionAttempts: 5, // 最多嘗試 5 次
+  // reconnectionDelay: 1000, // 初次重連延遲 1 秒
+  // reconnectionDelayMax: 5000 // 最大延遲 5 秒
 });
 
 // 獲取用戶資訊
