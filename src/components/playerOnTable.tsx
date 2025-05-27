@@ -1,6 +1,6 @@
 "use client";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { PokerCard, type Rank, type Suit } from "@/components/pokercard";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { PokerCard } from "@/components/pokercard";
 import {type PublicPlayerData} from "@/lib/api"
 import { type GameState } from "@/lib/api"; 
 

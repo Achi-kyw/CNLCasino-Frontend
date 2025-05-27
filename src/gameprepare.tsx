@@ -54,6 +54,12 @@ export default function GamePreparationPage() {
   return (
     <Layout showBackButton>
       <div className="text-center space-y-4 w-full max-w-md">
+        <h2 className="text-2xl font-bold mb-4">等待玩家加入...</h2>
+        <p>房間人數：{players.length}</p>
+        <p>初始金額：{gameState?.options.buy_in}</p>
+        <p>大盲注：{gameState?.options.big_blind}</p>
+        <p>小盲注：{gameState?.options.small_blind}</p>
+        <p>超時時長：{gameState?.options.timeout_seconds}</p>
         <div className="text-black">
           <RoomCode code={gameState?.room_id || ""} />
           <Button
@@ -65,9 +71,6 @@ export default function GamePreparationPage() {
             複製代碼
           </Button>
         </div>
-        <h2 className="text-2xl font-bold mb-4">等待玩家加入...</h2>
-        <p>房間人數：{players.length}</p>
-
         <div className="grid grid-cols-1 gap-3">
           {players.map((player) => (
             <div
@@ -78,7 +81,6 @@ export default function GamePreparationPage() {
             </div>
           ))}
         </div>
-
         {gameState?.host_id === user?.email ? (
           <Button
             className="w-full mt-6"

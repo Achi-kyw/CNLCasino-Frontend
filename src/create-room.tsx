@@ -44,6 +44,10 @@ const formSchema = z
       .number({ invalid_type_error: "大盲注必須是數字" })
       .int({ message: "大盲注必須是整數" })
       .positive({ message: "大盲注必須是正數" }),
+    timeout_seconds: z
+    .number({ invalid_type_error: "超時秒數必須是數字" })
+    .int({ message: "超時秒數必須是整數" })
+    .positive({ message: "超時秒數必須是正數" })
   })
   .refine((data) => data.smallBlind < data.bigBlind, {
     message: "大盲注必須大於小盲注",
@@ -66,6 +70,7 @@ export default function CreateRoom() {
       buyIn: 1000,
       smallBlind: 10,
       bigBlind: 20,
+      timeout_seconds: 30,
     },
   });
 
@@ -76,7 +81,9 @@ export default function CreateRoom() {
         buy_in: values.buyIn,
         small_blind: values.smallBlind,
         big_blind: values.bigBlind,
+        timeout_seconds: values.timeout_seconds,
       };
+      console.log("Creating room with options:", options);
       fetchUserInfo()
         .then((userInfo) => {
           if (userInfo) {
@@ -211,6 +218,29 @@ export default function CreateRoom() {
                             type="number"
                             className="text-white bg-gray-900 border-gray-700 placeholder:text-gray-500"
                             placeholder="輸入大盲注（例如 20）"
+                            {...field}
+                            onChange={(e) =>
+                              field.onChange(parseInt(e.target.value))
+                            }
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="timeout_seconds"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300">
+                          超時時間（Time Out Seconds）
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            className="text-white bg-gray-900 border-gray-700 placeholder:text-gray-500"
+                            placeholder="輸入超時時間（例如 30）"
                             {...field}
                             onChange={(e) =>
                               field.onChange(parseInt(e.target.value))

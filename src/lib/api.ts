@@ -157,6 +157,12 @@ export interface PublicPlayerData {
   has_acted_this_street: boolean;
   hand: { rank: Rank; suit: Suit }[]; // 玩家的手牌，可能為空（非本人或非 showdown 階段）
 }
+interface GameOptions {
+  buy_in: number;
+  small_blind: number;
+  big_blind: number;
+  timeout_seconds: number;
+}
 
 export interface GameState {
   room_id: string;
@@ -171,10 +177,10 @@ export interface GameState {
   game_phase: string | null;
   dealer_sid_for_display: string | null;
   round_active_players_sids_in_order_DEBUG: string[];
-  options: Record<string, unknown>;
+  options: GameOptions;
   player_id: string;
   host_id: string;
-  message?: string; // 僅在玩家不在遊戲中時存在
+  message?: string;
 }
 
 /**
