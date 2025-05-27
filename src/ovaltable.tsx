@@ -27,6 +27,11 @@ export default function EllipseTable() {
   const [winner, setWinner] = useState<Winner[]>([]);
   const navigate = useNavigate();
   useEffect(() => {
+    if (gameState?.message) {
+      toast.info(gameState.message);
+    }
+  }, [gameState?.message]);
+  useEffect(() => {
     const handleGameOver = (results: {
       message: string;
       winners: { sid: string; name: string }[];
