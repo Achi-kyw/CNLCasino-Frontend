@@ -50,7 +50,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
       "rejoined_room_success_socket_event",
       (data: { room_id: string; game_type: string; message: string }) => {
         console.log("斷線重連:", data);
-        if (!atGameTable) {
+        if (!atGameTable && gameState?.is_game_in_progress) {
           navigate(`/gameTable/${data.room_id}`);
         }
       }
@@ -66,7 +66,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
       socket.off("texas_holdem_update");
       socket.off("rejoined_room_success_socket_event");
     };
-  }, [atGameTable, navigate, user?.email]);
+  }, [atGameTable, gameState?.is_game_in_progress, navigate, user?.email]);
 
   useEffect(() => {
     // 避免在 /login 頁面重複導航
