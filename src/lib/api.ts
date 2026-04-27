@@ -44,6 +44,23 @@ interface ApiResponse {
   options?: Record<string, unknown>; // createRoom 專用
 }
 
+export const logoutUser = async (): Promise<void> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/logout`, {
+      method: "POST",
+      credentials: "include",
+    });
+    if (response.ok) {
+      return;
+    } else {
+      return Promise.reject();
+    }
+  } catch (error) {
+    console.log("logout: failed", error);
+    return Promise.reject();
+  }
+};
+
 // 定義房間 API 請求的資料型別
 interface CreateRoomRequest {
   game_type: string; // 遊戲類型

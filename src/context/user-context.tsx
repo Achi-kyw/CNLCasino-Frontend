@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate, useLocation, useMatch } from "react-router-dom";
 import { type User, UserContext } from "./use-user";
-import { fetchUserInfo, socket, type GameState } from "@/lib/api";
+import { fetchUserInfo, logoutUser, socket, type GameState } from "@/lib/api";
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -97,6 +97,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setUser(null);
     socket.disconnect();
+    logoutUser();
     navigate("/login"); // 登出時也導航到 /login
   };
 
